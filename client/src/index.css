@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+  RoomVibe — Cotton Candy pastel theme
+  Hex values match the reference "Pastel Color Palette · Cotton Candy"
+  swatch exactly (pink -> blush -> lavender -> lilac -> powder blue -> sky).
+*/
+@theme {
+  --color-candy-pink: #FFD2EC;
+  --color-candy-blush: #FFE7F5;
+  --color-candy-lavender: #E9CEF2;
+  --color-candy-lilac: #F6E5FC;
+  --color-candy-powder: #DCEAF5;
+  --color-candy-sky: #B3D1E7;
+
+  /* Deeper accent shades, derived from the palette above, used for text/borders
+     that need more contrast than the pastel base tones (buttons, headings, links) */
+  --color-candy-pink-deep: #F08FC4;
+  --color-candy-lavender-deep: #C792DE;
+  --color-candy-sky-deep: #6FA3CC;
+  --color-candy-text: #5B4B66;
+
+  /* Snap avatar colors — rotated pastels so different roommates'
+     snaps/avatars are visually distinguishable at a glance */
+  --color-snap-pink: #FFB3D9;
+  --color-snap-purple: #D8C5E8;
+  --color-snap-blue: #C7E3F0;
+  --color-snap-coral: #FFC4B0;
+  --color-snap-mint: #BEF3E6;
+
+  /* Sticky note colors for the chores corkboard */
+  --color-sticky-pink: #FFD2EC;
+  --color-sticky-lavender: #E9CEF2;
+  --color-sticky-blue: #DCEAF5;
+  --color-sticky-peach: #FFE0C7;
+
+  --font-sans: "Poppins", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fredoka", "Poppins", system-ui, sans-serif;
+}
+
+/* Tailwind v4 derives font-display utility from this token name pattern */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ---- Default theme: "Dark Cotton Candy" — deep plum/berry/indigo,
+   same pink-purple family as before but with real saturation and
+   presence instead of a washed-out pastel-on-near-white look. ---- */
+:root {
+  --bg-primary: #2B1830;
+  --bg-secondary: #3A2142;
+  --bg-card: #40274A;
+  --text-primary: #F5E6F5;
+  --text-secondary: #C9A8D4;
+  --border-color: #5C3568;
+  --accent-pink: #E0529A;
+  --accent-lavender: #9B6FCE;
+  --accent-deep: #E0529A;
+  --navbar-bg: #341C3D;
+  --error-bg: #5C2640;
+  --error-text: #FFA3C7;
+}
+
+/* ---- Light theme — kept available via the theme toggle for anyone who
+   prefers the original soft pastel look ---- */
+html.light {
+  --bg-primary: #FFF3FA;
+  --bg-secondary: #F6E5FC;
+  --bg-card: #FFFDFB;
+  --text-primary: #5B4B66;
+  --text-secondary: #9384A0;
+  --border-color: #E9CEF2;
+  --accent-pink: #FFD2EC;
+  --accent-lavender: #E9CEF2;
+  --accent-deep: #F08FC4;
+  --navbar-bg: #FFE7F5;
+  --error-bg: #FFE7F5;
+  --error-text: #D9447A;
+}
+
+/* ---- Dark theme — an even deeper variant, one step further than the
+   new default, for the toggle's "darker still" option ---- */
+html.dark {
+  --bg-primary: #1A0F1F;
+  --bg-secondary: #241530;
+  --bg-card: #2A1838;
+  --text-primary: #F1E9F7;
+  --text-secondary: #A98FBD;
+  --border-color: #4A2E58;
+  --accent-pink: #D4458A;
+  --accent-lavender: #8A5BC2;
+  --accent-deep: #D4458A;
+  --navbar-bg: #1F1226;
+  --error-bg: #4A1F38;
+  --error-text: #FF8FB8;
+}
+
+/* ---- Neon theme (just for fun, matches the original idea) ---- */
+html.neon {
+  --bg-primary: #0F0F1E;
+  --bg-secondary: #1A1A2E;
+  --bg-card: #1A1A2E;
+  --text-primary: #00FFD9;
+  --text-secondary: #00B8A9;
+  --border-color: #FF006E;
+  --accent-pink: #FF006E;
+  --accent-lavender: #8338EC;
+  --accent-deep: #FF006E;
+  --navbar-bg: #16213E;
+  --error-bg: #2A0A1E;
+  --error-text: #FF006E;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---- Sticky note (chores corkboard) ---- */
+.sticky-note {
+  position: relative;
+  border-radius: 0.25rem;
+  box-shadow: 0 6px 14px rgba(91, 75, 102, 0.18), 0 2px 4px rgba(91, 75, 102, 0.1);
+}
+
+/* The little piece of tape across the top corner of each note */
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 56px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ---- Animations ---- */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.animate-wiggle:hover {
+  animation: wiggle 0.3s ease-in-out;
+}
+
+/* Custom scrollbar — thin, pastel, matches the theme instead of default OS gray */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-pink);
+  border-radius: 8px;
+}
